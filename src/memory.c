@@ -64,7 +64,7 @@ int mem_load_rom(memory *mem, const char *filename) {
     }
 
     // Copy the ROM bytes directly into mem->data starting at 0x200
-    bytes_read = fread(&mem->data[ROM_START], 1, (size_t)file_size, file);
+    bytes_read = fread(&mem->data[ROM_ADDR], 1, (size_t)file_size, file);
     fclose(file);
 
     if (bytes_read != (size_t)file_size) {
